@@ -1,0 +1,110 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "mcp_everything": {
+      "type": "remote",
+      "url": "http://localhost:3001/sse",
+      "enabled": true
+    },
+    "playwright": {
+      "type": "remote",
+      "url": "http://localhost:3002/sse",
+      "enabled": true,
+      "timeout": 60000
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}"
+      },
+      "enabled": true
+    },
+    "gh_grep": {
+      "type": "remote",
+      "url": "https://mcp.grep.app",
+      "enabled": true
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "filesystem": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "npx", "-y", "@modelcontextprotocol/server-filesystem", "/app/data"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "git": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "python3", "-m", "mcp_server_git", "--repository", "/app"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "memory": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "npx", "-y", "@modelcontextprotocol/server-memory"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "fetch": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "python3", "-m", "mcp_server_fetch"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "time": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "python3", "-m", "mcp_server_time"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "formatter": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-server-sequential-container", "npx", "-y", "editorconfig-mcp-server"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "code-assistant": {
+      "type": "remote",
+      "url": "http://localhost:3112/sse",
+      "enabled": true,
+      "timeout": 60000
+    },
+    "everything": {
+      "type": "remote",
+      "url": "http://localhost:3001/sse",
+      "enabled": true,
+      "timeout": 60000
+    },
+    "code-analysis-agent": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-agent", "/usr/local/bin/node", "/app/dist/code-analysis-mcp.js"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "deployment-agent": {
+      "type": "local",
+      "command": ["docker", "exec", "-i", "mcp-agent", "/usr/local/bin/node", "/app/dist/deployment-mcp.js"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "ripgrep": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-ripgrep@latest"],
+      "enabled": true,
+      "timeout": 60000
+    },
+    "mcp-gateway": {
+      "type": "remote",
+      "url": "http://localhost:8090/mcp",
+      "headers": {
+        "Authorization": "Bearer 978owi0rjmn1vqjsb6arjz74iie55zunq9m362umgsql47gee0"
+      },
+      "enabled": true,
+      "timeout": 60000
+    }
+  }
+}

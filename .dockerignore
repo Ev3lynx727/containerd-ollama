@@ -1,0 +1,93 @@
+# ============================================
+# Docker Ignore - containerd-ollama
+# ============================================
+
+# Git files (not needed in container)
+.git
+.gitignore
+*.md
+LICENSE
+AUTHORS
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Documentation (not needed in production)
+README.md
+MODEL.md
+PROJECT.md
+docs/
+docs/*
+
+# Scripts (only needed for development)
+scripts/
+scripts/*
+
+# Backup and temp files
+*.backup
+*.bak
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Docker files not needed in container
+docker-compose*.yml
+docker-compose*.yaml
+Dockerfile
+.dockerignore
+
+# OpenCode config (should be in user's home directory)
+opencode.json
+opencode.jsonc
+~/.config/opencode/
+
+# Node.js (if any)
+node_modules/
+npm-debug.log*
+
+# Python (if any)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+.build/
+*.egg-info/
+dist/
+build/
+
+# Testing
+coverage/
+.pytest_cache/
+*.cover
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+Jenkinsfile
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Cache files
+.cache/
+.parcel-cache/
+.eslintcache

@@ -1,0 +1,21 @@
+[Unit]
+Description=Ollama Local AI Model Server
+Documentation=https://ollama.com/
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/home/ev3lynx/containerd-ollama
+ExecStart=/bin/bash /home/ev3lynx/containerd-ollama/autorun.sh
+ExecStop=/home/ev3lynx/containerd-ollama/scripts/ollama.sh stop
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+# Environment variables
+Environment=OLLAMA_MODEL=phi3:3.8b
+Environment=OLLAMA_PORT=11434
+
+[Install]
+WantedBy=multi-user.target
